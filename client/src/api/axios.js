@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = axios.create({ baseURL: "http://localhost:5000/api" });
+const API = axios.create({ baseURL: `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api` });
 
 // attach the token to every request automatically
 API.interceptors.request.use((config) => {

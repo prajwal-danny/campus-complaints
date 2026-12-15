@@ -20,7 +20,7 @@ export default function NotificationBell({ onNotify }) {
       .then((res) => setList(res.data))
       .catch(() => {});
 
-    const socket = io("http://localhost:5000", {
+    const socket = io(import.meta.env.VITE_API_URL || "http://localhost:5000", {
       auth: { token: localStorage.getItem("token") },
     });
 
