@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiBell, FiMessageSquare, FiX } from "react-icons/fi";
-import API from "../api/axios";
 import { timeAgo } from "../lib/ui";
+import API, { BASE_URL } from "../api/axios";
 
 export default function NotificationBell({ onNotify }) {
   const [list, setList] = useState([]);
@@ -20,8 +20,7 @@ export default function NotificationBell({ onNotify }) {
       .then((res) => setList(res.data))
       .catch(() => {});
 
-    const socket = io(import.meta.env.VITE_API_URL || "http://localhost:5000", {
-      auth: { token: localStorage.getItem("token") },
+    const socket = io(BASE_URL, {      auth: { token: localStorage.getItem("token") },
     });
 
     socket.on("notification", (n) => {
